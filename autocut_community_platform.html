@@ -1,0 +1,693 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;direction:rtl;background:var(--color-background-primary);color:var(--color-text-primary)}
+
+:root{--acc:#e94560;--acc2:#0f3460;--gold:#f5a623;--dark:#1a1a2e}
+
+.app-shell{min-height:700px}
+
+/* NAV */
+.nav{background:var(--dark);padding:0 1.25rem;display:flex;align-items:center;gap:0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.nav-logo{color:#fff;font-size:1rem;font-weight:700;padding:0.9rem 0;margin-left:1.25rem;display:flex;align-items:center;gap:7px;flex-shrink:0}
+.nav-logo-ic{width:26px;height:26px;background:var(--acc);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.nav-tabs{display:flex;flex:1;overflow-x:auto}
+.nav-tab{padding:0.9rem 1rem;color:rgba(255,255,255,0.55);font-size:0.83rem;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s;font-family:'Tajawal',sans-serif;background:none;border-top:none;border-left:none;border-right:none}
+.nav-tab:hover{color:rgba(255,255,255,0.85)}
+.nav-tab.active{color:#fff;border-bottom-color:var(--acc)}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0;padding-right:0.5rem}
+.nav-avatar{width:30px;height:30px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;cursor:pointer;font-weight:500}
+.nav-pts{background:rgba(245,166,35,0.2);color:var(--gold);font-size:0.72rem;padding:2px 8px;border-radius:10px;font-family:'Space Grotesk',sans-serif}
+
+/* PANELS */
+.panel{display:none;padding:1.25rem}
+.panel.active{display:block}
+
+/* ===== EXPLORE ===== */
+.explore-hero{background:var(--dark);padding:1.5rem 1.25rem;margin:-1.25rem -1.25rem 1.25rem;position:relative;overflow:hidden}
+.explore-hero::after{content:'';position:absolute;bottom:-30px;right:-30px;width:180px;height:180px;border-radius:50%;background:rgba(233,69,96,0.08)}
+.explore-hero h2{color:#fff;font-size:1.4rem;font-weight:700;margin-bottom:4px;position:relative;z-index:1}
+.explore-hero p{color:rgba(255,255,255,0.6);font-size:0.85rem;position:relative;z-index:1}
+.explore-stats{display:flex;gap:1.5rem;margin-top:1rem;position:relative;z-index:1}
+.es{text-align:center}
+.es-n{font-size:1.3rem;font-weight:700;color:var(--gold);font-family:'Space Grotesk',sans-serif}
+.es-l{font-size:0.72rem;color:rgba(255,255,255,0.5)}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:1rem;flex-wrap:wrap}
+.filter-bar input{flex:1;min-width:140px;padding:0.5rem 0.75rem;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);font-family:'Tajawal',sans-serif;font-size:0.83rem}
+.filter-bar input:focus{outline:none;border-color:var(--acc)}
+.filter-sel{padding:0.5rem 0.65rem;border:0.5px solid var(--color-border-secondary);border-radius:8px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:0.8rem;font-family:'Tajawal',sans-serif;cursor:pointer}
+
+.cats-scroll{display:flex;gap:6px;margin-bottom:1rem;overflow-x:auto;padding-bottom:2px}
+.cchip{padding:4px 12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-secondary);font-size:0.78rem;cursor:pointer;white-space:nowrap;font-family:'Tajawal',sans-serif;transition:all 0.15s}
+.cchip.on,.cchip:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.dcard{border:0.5px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;background:var(--color-background-primary);cursor:pointer;transition:all 0.18s}
+.dcard:hover{border-color:var(--acc);transform:translateY(-2px)}
+.dcard-thumb{height:120px;display:flex;align-items:center;justify-content:center;position:relative}
+.dcard-play{position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;transition:all 0.2s;opacity:0}
+.dcard:hover .dcard-play{background:rgba(0,0,0,0.35);opacity:1}
+.dcard-play-ic{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.dcard-body{padding:10px 12px}
+.dcard-title{font-size:0.83rem;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dcard-author{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.author-av{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700;flex-shrink:0}
+.author-name{font-size:0.73rem;color:var(--color-text-secondary)}
+.dcard-footer{display:flex;align-items:center;justify-content:space-between}
+.dcard-stats{display:flex;gap:8px;font-size:0.7rem;color:var(--color-text-secondary)}
+.badge{font-size:0.62rem;padding:2px 6px;border-radius:8px;font-family:'Space Grotesk',sans-serif}
+.b-free{background:#E1F5EE;color:#0F6E56}
+.b-pro{background:#EEEDFE;color:#534AB7}
+.b-new{background:#E6F1FB;color:#185FA5}
+.b-hot{background:#FAECE7;color:#993C1D}
+
+.merge-btn-float{width:100%;margin-top:6px;background:var(--acc);color:#fff;border:none;padding:6px;border-radius:8px;font-size:0.8rem;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.15s;display:none}
+.dcard:hover .merge-btn-float{display:block}
+
+/* ===== EDITOR ===== */
+.editor-layout{display:grid;grid-template-columns:260px 1fr;gap:1rem;min-height:580px}
+@media(max-width:560px){.editor-layout{grid-template-columns:1fr}}
+
+.editor-tools{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem;overflow-y:auto}
+.tool-section{margin-bottom:1.25rem}
+.tool-label{font-size:0.75rem;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;font-family:'Space Grotesk',sans-serif}
+.tool-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tool-btn{padding:5px 10px;border:0.5px solid var(--color-border-secondary);border-radius:7px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:0.78rem;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.15s}
+.tool-btn.active,.tool-btn:hover{border-color:var(--acc);color:var(--acc);background:rgba(233,69,96,0.06)}
+.color-row{display:flex;gap:6px;flex-wrap:wrap}
+.clr-dot{width:24px;height:24px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all 0.15s;flex-shrink:0}
+.clr-dot.selected,.clr-dot:hover{border-color:var(--color-text-primary);transform:scale(1.15)}
+.inp-field{width:100%;padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:7px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:0.82rem;font-family:'Tajawal',sans-serif;margin-bottom:6px}
+.inp-field:focus{outline:none;border-color:var(--acc)}
+.slider-wrap{margin-bottom:8px}
+.slider-wrap label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--color-text-secondary);margin-bottom:4px}
+.slider-wrap label span{font-family:'Space Grotesk',sans-serif;color:var(--color-text-primary);font-weight:500}
+.slider-wrap input[type=range]{width:100%;accent-color:var(--acc)}
+
+.editor-canvas-wrap{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.canvas-toolbar{padding:0.6rem 1rem;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px;background:var(--color-background-primary)}
+.canvas-toolbar span{font-size:0.8rem;color:var(--color-text-secondary)}
+.tb-btn{padding:4px 10px;border:0.5px solid var(--color-border-secondary);border-radius:6px;background:none;color:var(--color-text-primary);font-size:0.78rem;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.15s}
+.tb-btn:hover{border-color:var(--acc);color:var(--acc)}
+.tb-btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tb-btn.primary:hover{background:#c0392b}
+
+.canvas-area{flex:1;display:flex;align-items:center;justify-content:center;padding:1.5rem;min-height:360px}
+.canvas-frame{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px var(--color-border-secondary)}
+.canvas-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:all 0.3s}
+.canvas-layer-text{position:absolute;font-weight:700;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.canvas-layer-overlay{position:absolute;inset:0;pointer-events:none}
+.canvas-layer-shape{position:absolute;pointer-events:none}
+.video-placeholder{width:60%;height:60%;border:2px dashed rgba(255,255,255,0.4);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:rgba(255,255,255,0.6);font-size:0.8rem;cursor:pointer}
+.video-placeholder-ic{font-size:1.8rem}
+
+.canvas-bottom{padding:0.75rem 1rem;border-top:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;background:var(--color-background-primary);align-items:center;flex-wrap:wrap}
+.ratio-btns{display:flex;gap:4px}
+.ratio-btn{padding:3px 8px;border:0.5px solid var(--color-border-secondary);border-radius:5px;background:none;font-size:0.72rem;cursor:pointer;color:var(--color-text-secondary);font-family:'Space Grotesk',sans-serif}
+.ratio-btn.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* UPLOAD MODAL */
+.upload-modal-bg{position:relative;min-height:420px;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:1rem;border-radius:12px;margin-bottom:1rem}
+.upload-modal-bg.open{display:flex}
+.upload-modal{background:var(--color-background-primary);border-radius:14px;width:100%;max-width:420px;border:0.5px solid var(--color-border-secondary);overflow:hidden}
+.um-hdr{background:var(--dark);padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center}
+.um-hdr span{color:#fff;font-size:0.9rem;font-weight:500}
+.um-close{background:rgba(255,255,255,0.1);border:none;color:#fff;width:26px;height:26px;border-radius:6px;cursor:pointer;font-size:14px}
+.um-body{padding:1.25rem}
+.um-zone{border:2px dashed var(--color-border-secondary);border-radius:10px;padding:2rem 1rem;text-align:center;cursor:pointer;transition:all 0.2s;margin-bottom:1rem}
+.um-zone:hover{border-color:var(--acc);background:rgba(233,69,96,0.04)}
+.um-zone-ic{font-size:2rem;display:block;margin-bottom:8px}
+.um-zone p{font-size:0.85rem;color:var(--color-text-secondary)}
+.um-meta{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem}
+.um-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.um-row label{font-size:0.82rem;color:var(--color-text-secondary);flex-shrink:0}
+.um-row input,.um-row select{flex:1;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:7px;background:var(--color-background-primary);color:var(--color-text-primary);font-size:0.82rem;font-family:'Tajawal',sans-serif}
+.publish-btn{width:100%;background:var(--acc);color:#fff;border:none;padding:0.75rem;border-radius:9px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.2s}
+.publish-btn:hover{background:#c0392b}
+
+/* ===== PROFILE ===== */
+.profile-hdr{background:var(--dark);padding:1.5rem 1.25rem;margin:-1.25rem -1.25rem 1.25rem;display:flex;align-items:center;gap:1rem}
+.profile-av{width:64px;height:64px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:700;flex-shrink:0}
+.profile-info h3{color:#fff;font-size:1.1rem;font-weight:700;margin-bottom:2px}
+.profile-info p{color:rgba(255,255,255,0.55);font-size:0.82rem}
+.profile-pts{display:flex;gap:12px;margin-top:8px}
+.profile-pt{text-align:center}
+.profile-pt-n{font-size:1.1rem;font-weight:700;color:var(--gold);font-family:'Space Grotesk',sans-serif}
+.profile-pt-l{font-size:0.68rem;color:rgba(255,255,255,0.5)}
+
+.my-designs{margin-bottom:1.5rem}
+.my-designs h4{font-size:0.9rem;font-weight:500;color:var(--color-text-primary);margin-bottom:0.75rem}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.mini-card{border:0.5px solid var(--color-border-tertiary);border-radius:9px;overflow:hidden;cursor:pointer;transition:all 0.15s;background:var(--color-background-primary)}
+.mini-card:hover{border-color:var(--acc)}
+.mini-thumb{height:70px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.mini-body{padding:6px 8px}
+.mini-title{font-size:0.75rem;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-stats{font-size:0.68rem;color:var(--color-text-secondary)}
+
+.earnings-card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.earnings-card h4{font-size:0.85rem;font-weight:500;color:var(--color-text-secondary);margin-bottom:0.75rem}
+.earn-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.earn-row:last-child{border-bottom:none}
+.earn-label{font-size:0.82rem;color:var(--color-text-primary)}
+.earn-val{font-size:0.85rem;font-weight:500;color:var(--color-text-primary);font-family:'Space Grotesk',sans-serif}
+.earn-val.green{color:#1D9E75}
+
+.notif-list{}
+.notif{display:flex;gap:10px;align-items:flex-start;padding:0.75rem 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.notif:last-child{border-bottom:none}
+.notif-ic{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.notif-body{flex:1}
+.notif-text{font-size:0.82rem;color:var(--color-text-primary);line-height:1.4}
+.notif-time{font-size:0.7rem;color:var(--color-text-secondary);margin-top:2px}
+
+/* SUCCESS TOAST */
+.toast{position:relative;background:#1D9E75;color:#E1F5EE;padding:0.75rem 1.25rem;border-radius:10px;font-size:0.85rem;font-weight:500;margin-bottom:1rem;display:none;align-items:center;gap:8px}
+.toast.show{display:flex}
+
+.btn-main{background:var(--acc);color:#fff;border:none;padding:0.65rem 1.25rem;border-radius:9px;cursor:pointer;font-size:0.88rem;font-weight:500;font-family:'Tajawal',sans-serif;transition:all 0.15s}
+.btn-main:hover{background:#c0392b}
+.btn-sec{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary);padding:0.65rem 1.25rem;border-radius:9px;cursor:pointer;font-size:0.88rem;font-family:'Tajawal',sans-serif;transition:all 0.15s}
+.btn-sec:hover{border-color:var(--acc);color:var(--acc)}
+</style>
+
+<div class="app-shell">
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-ic">✂</div>
+    AutoCut
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="goTab('explore')" id="nt-explore">🔍 استكشاف</button>
+    <button class="nav-tab" onclick="goTab('editor')" id="nt-editor">🎨 صمّم</button>
+    <button class="nav-tab" onclick="goTab('profile')" id="nt-profile">👤 حسابي</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-pts" id="nav-pts">⭐ 240 نقطة</div>
+    <div class="nav-avatar" onclick="goTab('profile')">أح</div>
+  </div>
+</div>
+
+<!-- ===== EXPLORE ===== -->
+<div class="panel active" id="panel-explore">
+  <div class="toast" id="toast-explore"></div>
+
+  <div class="explore-hero">
+    <h2>مكتبة تصاميم المجتمع</h2>
+    <p>صمّم، شارك، واكسب — كل تصميم تشاركه يُستخدم من الآخرين</p>
+    <div class="explore-stats">
+      <div class="es"><div class="es-n" id="stat-designs">1,247</div><div class="es-l">تصميم</div></div>
+      <div class="es"><div class="es-n" id="stat-creators">389</div><div class="es-l">مصمم</div></div>
+      <div class="es"><div class="es-n" id="stat-uses">48.2K</div><div class="es-l">استخدام</div></div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <input placeholder="ابحث في التصاميم..." id="exp-search" oninput="renderExplore()">
+    <select class="filter-sel" id="exp-sort" onchange="renderExplore()">
+      <option value="popular">الأكثر استخداماً</option>
+      <option value="new">الأحدث</option>
+      <option value="free">المجاني</option>
+    </select>
+    <button class="btn-main" onclick="goTab('editor')" style="font-size:0.82rem;padding:0.5rem 1rem">+ أضف تصميمك</button>
+  </div>
+
+  <div class="cats-scroll" id="exp-cats"></div>
+  <div class="cards-grid" id="explore-grid"></div>
+
+  <div style="text-align:center;padding:1.25rem 0;border-top:0.5px solid var(--color-border-tertiary);margin-top:1rem">
+    <button class="btn-sec" onclick="loadMore()">تحميل المزيد ↓</button>
+  </div>
+</div>
+
+<!-- ===== EDITOR ===== -->
+<div class="panel" id="panel-editor">
+  <div class="toast" id="toast-editor"></div>
+
+  <div class="upload-modal-bg" id="publish-modal">
+    <div class="upload-modal">
+      <div class="um-hdr">
+        <span>نشر التصميم في المجتمع</span>
+        <button class="um-close" onclick="closePublish()">✕</button>
+      </div>
+      <div class="um-body">
+        <div class="um-zone" onclick="showToast('editor','تم رفع ملف التصميم ✓')">
+          <span class="um-zone-ic">📁</span>
+          <p>ارفع ملف التصميم (MP4, MOV, GIF)</p>
+          <p style="font-size:0.75rem;color:var(--color-text-secondary);margin-top:4px">أو اسحب وأفلت</p>
+        </div>
+        <div class="um-meta">
+          <div class="um-row"><label>اسم التصميم</label><input id="pub-name" placeholder="مثال: إطار ذهبي فاخر"></div>
+          <div class="um-row"><label>الفئة</label>
+            <select id="pub-cat">
+              <option>أعراس</option><option>أعمال</option><option>سوشيال</option>
+              <option>سفر</option><option>رياضة</option><option>طعام</option><option>أخرى</option>
+            </select>
+          </div>
+          <div class="um-row"><label>النسبة</label>
+            <select id="pub-ratio"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select>
+          </div>
+          <div class="um-row"><label>السعر</label>
+            <select id="pub-price"><option value="free">مجاني</option><option value="pro">مدفوع (برو)</option></select>
+          </div>
+        </div>
+        <button class="publish-btn" onclick="publishDesign()">🚀 نشر التصميم</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor-layout">
+    <div class="editor-tools">
+
+      <div class="tool-section">
+        <div class="tool-label">الخلفية</div>
+        <div class="color-row" id="bg-colors"></div>
+      </div>
+
+      <div class="tool-section">
+        <div class="tool-label">التخطيط</div>
+        <div class="tool-row" id="layout-btns">
+          <button class="tool-btn active" onclick="setLayout('center',this)">توسيط</button>
+          <button class="tool-btn" onclick="setLayout('top',this)">أعلى</button>
+          <button class="tool-btn" onclick="setLayout('bottom',this)">أسفل</button>
+          <button class="tool-btn" onclick="setLayout('split',this)">منقسم</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <div class="tool-label">نص العنوان</div>
+        <input class="inp-field" id="txt-title" placeholder="اسم التصميم..." oninput="updateCanvas()" value="تصميمي الجميل">
+        <div class="tool-row" id="font-btns">
+          <button class="tool-btn active" onclick="setFont('Tajawal',this)">عربي</button>
+          <button class="tool-btn" onclick="setFont('serif',this)">كلاسيك</button>
+          <button class="tool-btn" onclick="setFont(\'Space Grotesk\',this)">لاتيني</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <div class="tool-label">لون النص</div>
+        <div class="color-row" id="txt-colors"></div>
+      </div>
+
+      <div class="tool-section">
+        <div class="tool-label">العناصر</div>
+        <div class="tool-row">
+          <button class="tool-btn" onclick="addShape('circle')">دائرة</button>
+          <button class="tool-btn" onclick="addShape('rect')">مستطيل</button>
+          <button class="tool-btn" onclick="addShape('line')">خط</button>
+          <button class="tool-btn" onclick="addShape('star')">نجمة</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <div class="tool-label">التأثيرات</div>
+        <div class="tool-row" id="fx-btns">
+          <button class="tool-btn active" onclick="setFx('none',this)">بلا</button>
+          <button class="tool-btn" onclick="setFx('dark',this)">داكن</button>
+          <button class="tool-btn" onclick="setFx('light',this)">فاتح</button>
+          <button class="tool-btn" onclick="setFx('vignette',this)">فينيت</button>
+        </div>
+      </div>
+
+      <div class="slider-wrap">
+        <label>حجم النص <span id="fs-val">28px</span></label>
+        <input type="range" min="14" max="52" value="28" step="1" oninput="setFontSize(this.value)">
+      </div>
+      <div class="slider-wrap">
+        <label>شفافية <span id="op-val">100%</span></label>
+        <input type="range" min="20" max="100" value="100" step="1" oninput="setOpacity(this.value)">
+      </div>
+
+    </div>
+
+    <div class="editor-canvas-wrap">
+      <div class="canvas-toolbar">
+        <span>معاينة التصميم</span>
+        <div style="flex:1"></div>
+        <div class="ratio-btns" id="ratio-btns">
+          <button class="ratio-btn active" onclick="setRatio('16:9',this)">16:9</button>
+          <button class="ratio-btn" onclick="setRatio('9:16',this)">9:16</button>
+          <button class="ratio-btn" onclick="setRatio('1:1',this)">1:1</button>
+          <button class="ratio-btn" onclick="setRatio('4:5',this)">4:5</button>
+        </div>
+        <button class="tb-btn" onclick="resetCanvas()">إعادة تعيين</button>
+        <button class="tb-btn primary" onclick="openPublish()">نشر ↑</button>
+      </div>
+
+      <div class="canvas-area" id="canvas-area">
+        <div class="canvas-frame" id="canvas-frame">
+          <div class="canvas-inner" id="canvas-inner">
+            <div class="canvas-layer-overlay" id="canvas-overlay"></div>
+            <div class="video-placeholder" id="video-ph" onclick="showToast('editor','يمكن للمستخدم إدراج فيديوه هنا')">
+              <span class="video-placeholder-ic">🎬</span>
+              <span>منطقة الفيديو</span>
+            </div>
+            <div class="canvas-layer-text" id="canvas-text">تصميمي الجميل</div>
+            <div class="canvas-layer-shape" id="canvas-shape"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-bottom">
+        <span style="font-size:0.78rem;color:var(--color-text-secondary)">التصميم سيظهر فوق فيديو المستخدم</span>
+        <div style="flex:1"></div>
+        <button class="tb-btn" onclick="showToast('editor','تم حفظ المسودة ✓')">حفظ مسودة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFILE ===== -->
+<div class="panel" id="panel-profile">
+  <div class="profile-hdr">
+    <div class="profile-av">أح</div>
+    <div class="profile-info">
+      <h3>أحمد المصمم</h3>
+      <p>@ahmed_design · مصمم محترف</p>
+      <div class="profile-pts">
+        <div class="profile-pt"><div class="profile-pt-n" id="pp-designs">12</div><div class="profile-pt-l">تصميم</div></div>
+        <div class="profile-pt"><div class="profile-pt-n" id="pp-uses">2.4K</div><div class="profile-pt-l">استخدام</div></div>
+        <div class="profile-pt"><div class="profile-pt-n">240</div><div class="profile-pt-l">نقطة</div></div>
+        <div class="profile-pt"><div class="profile-pt-n">18</div><div class="profile-pt-l">متابع</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="earnings-card">
+    <h4>إحصائيات هذا الشهر</h4>
+    <div class="earn-row"><span class="earn-label">استخدامات تصاميمك</span><span class="earn-val">+312</span></div>
+    <div class="earn-row"><span class="earn-label">نقاط مكتسبة</span><span class="earn-val green">+85 نقطة</span></div>
+    <div class="earn-row"><span class="earn-label">أكثر تصميم مستخدم</span><span class="earn-val">إطار ذهبي</span></div>
+    <div class="earn-row"><span class="earn-label">مستوى المصمم</span><span class="earn-val" style="color:#7F77DD">محترف ⭐⭐</span></div>
+  </div>
+
+  <div class="my-designs">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem">
+      <h4 style="margin-bottom:0">تصاميمي المنشورة</h4>
+      <button class="btn-main" onclick="goTab('editor')" style="font-size:0.78rem;padding:5px 12px">+ جديد</button>
+    </div>
+    <div class="mini-grid" id="my-designs-grid"></div>
+  </div>
+
+  <div style="background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:1rem">
+    <h4 style="font-size:0.85rem;font-weight:500;color:var(--color-text-secondary);margin-bottom:0.75rem">الإشعارات الأخيرة</h4>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const BG_COLORS=['#1a1a2e','#0f3460','#2d1b69','#1a472a','#4a1942','#1b2a4a','#2c1810','#0a3d62','#1e3a5f','#3d0000','#1a3a1a','#2a1a0e'];
+const TXT_COLORS=['#ffffff','#f5a623','#e94560','#00ff88','#64b5f6','#ffd700','#ff6b6b','#a8edea'];
+const CAT_DATA={
+  all:'الكل',wedding:'💍 أعراس',business:'💼 أعمال',social:'📱 سوشيال',
+  travel:'✈ سفر',sports:'⚽ رياضة',food:'🍔 طعام',music:'🎵 موسيقى',education:'📚 تعليم'
+};
+const EMOJIS={wedding:'💍',business:'💼',social:'📱',travel:'✈',sports:'⚽',food:'🍔',music:'🎵',education:'📚'};
+const BGTONES={wedding:'#4a1942',business:'#0f3460',social:'#e94560',travel:'#1a472a',sports:'#3d0000',food:'#2c1810',music:'#2d1b69',education:'#0a3d62'};
+const BADGES=['free','new','hot','pro','free','free','new','hot'];
+const BNAME={free:'مجاني',new:'جديد',hot:'ترند',pro:'برو'};
+
+let communityDesigns=[];
+let myDesigns=[];
+let exploreFilter='all';
+let exploreLoaded=20;
+let canvasState={bg:'#1a1a2e',txt:'#ffffff',font:'Tajawal',layout:'center',fx:'none',fontSize:28,opacity:100,ratio:'16:9',shapes:[]};
+
+function initDesigns(){
+  const names={
+    wedding:['إطار ذهبي فاخر','وردي رومانسي','دانتيل أبيض','شامبين أنيق','بنفسجي حالم','فضي ملكي','ذهبي كلاسيك'],
+    business:['أزرق احترافي','رمادي كورب','ستيل مودرن','نيفي بريميوم','داكن فخم','تيل بيزنس','كورب ريد'],
+    social:['ريلز تريندي','تيك توك بلاك','إنستا ستوري','IG تدرج','سناب فريم','تويتر كارد','يوتيوب ثمب'],
+    travel:['صحراء سعودية','غروب المحيط','جبال خضراء','مدينة الأضواء','استوائي','آسيا فايبز','أوروبا شيك'],
+    sports:['كرة نار','بطولة ذهب','ملعب احترافي','رياضي أسود','تيم سبيريت','فيتنس نيون','ماراثون'],
+    food:['مطعم راقي','فاست فود نيون','قهوة دافئة','حلويات وردي','بيتزا هوت','شرقي أصيل','فيجن فريش'],
+    music:['بيت دروب','جاز كلاسيك','روك داكن','بوب وردي','إلكتروني نيون','أكوستيك دافئ','هيب هوب'],
+    education:['تعليم مبدع','علوم أزرق','رياضيات هندسي','لغات ملون','تقنية مودرن','مكتبة كلاسيك','أطفال مرح']
+  };
+  const creators=['محمد الكريم','سارة التصاميم','خالد ديزاين','نورة أرت','عمر ستوديو','ريم كريتيف','فيصل موشن'];
+  const avColors=['#e94560','#0f3460','#1D9E75','#7F77DD','#D85A30','#BA7517','#185FA5'];
+  let id=1;
+  Object.entries(names).forEach(([cat,ns])=>{
+    ns.forEach((name,i)=>{
+      communityDesigns.push({
+        id:id++,title:name,cat,bg:BGTONES[cat],emoji:EMOJIS[cat],
+        badge:BADGES[i%BADGES.length],creator:creators[i%creators.length],
+        avColor:avColors[i%avColors.length],
+        uses:Math.floor(Math.random()*3000)+50,likes:Math.floor(Math.random()*500)+10,
+        ratio:['16:9','9:16','1:1','4:5'][i%4]
+      });
+    });
+  });
+  for(let i=communityDesigns.length;i<80;i++){
+    const cats=Object.keys(names);const cat=cats[i%cats.length];
+    communityDesigns.push({
+      id:id++,title:`تصميم ${cat} ${i}`,cat,bg:BGTONES[cat],emoji:EMOJIS[cat],
+      badge:BADGES[i%BADGES.length],creator:creators[i%creators.length],
+      avColor:avColors[i%avColors.length],
+      uses:Math.floor(Math.random()*1000)+20,likes:Math.floor(Math.random()*200)+5,
+      ratio:'16:9'
+    });
+  }
+  myDesigns=[communityDesigns[0],communityDesigns[7],communityDesigns[14],communityDesigns[21]];
+}
+
+function buildExploreCats(){
+  const row=document.getElementById('exp-cats');
+  Object.entries(CAT_DATA).forEach(([k,v])=>{
+    const b=document.createElement('button');
+    b.className='cchip'+(k==='all'?' on':'');
+    b.textContent=v;
+    b.onclick=()=>{
+      document.querySelectorAll('.cchip').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');exploreFilter=k;exploreLoaded=20;renderExplore();
+    };
+    row.appendChild(b);
+  });
+}
+
+function renderExplore(){
+  const q=document.getElementById('exp-search').value.toLowerCase();
+  const sort=document.getElementById('exp-sort').value;
+  let ds=[...communityDesigns];
+  if(exploreFilter!=='all')ds=ds.filter(d=>d.cat===exploreFilter);
+  if(q)ds=ds.filter(d=>d.title.includes(q)||d.creator.includes(q));
+  if(sort==='popular')ds.sort((a,b)=>b.uses-a.uses);
+  else if(sort==='new')ds.sort((a,b)=>b.id-a.id);
+  else if(sort==='free')ds.sort((a,b)=>(a.badge==='free'?-1:1));
+  const show=ds.slice(0,exploreLoaded);
+  const grid=document.getElementById('explore-grid');
+  grid.innerHTML='';
+  show.forEach(d=>{
+    const card=document.createElement('div');card.className='dcard';
+    const initials=d.creator.split('').filter((_,i)=>i===0||_===' ').join('').replace(' ','').slice(0,2)||d.creator[0];
+    card.innerHTML=`
+      <div class="dcard-thumb" style="background:${d.bg}">
+        <span style="font-size:2.8rem">${d.emoji}</span>
+        <div class="dcard-play"><div class="dcard-play-ic">▶</div></div>
+      </div>
+      <div class="dcard-body">
+        <div class="dcard-title">${d.title}</div>
+        <div class="dcard-author">
+          <div class="author-av" style="background:${d.avColor}">${initials}</div>
+          <span class="author-name">${d.creator}</span>
+          <span class="badge b-${d.badge}" style="margin-right:auto">${BNAME[d.badge]}</span>
+        </div>
+        <div class="dcard-footer">
+          <div class="dcard-stats">
+            <span>▶ ${d.uses.toLocaleString()}</span>
+            <span>♥ ${d.likes}</span>
+            <span>${d.ratio}</span>
+          </div>
+        </div>
+        <button class="merge-btn-float" onclick="mergeDesign(event,${d.id})">🔗 دمج مع فيديوي</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function loadMore(){
+  exploreLoaded+=12;renderExplore();
+  document.getElementById('stat-designs').textContent=(1247+Math.floor(Math.random()*3)).toLocaleString();
+}
+
+function mergeDesign(e,id){
+  e.stopPropagation();
+  const d=communityDesigns.find(x=>x.id===id);
+  showToast('explore',`تم فتح محرر الدمج مع تصميم "${d?.title||''}" ✓`);
+  d&&(d.uses++);
+  sendPrompt('أريد دمج فيديوهاتي مع تصميم "'+d?.title+'" في AutoCut Studio');
+}
+
+/* === EDITOR === */
+function buildBgColors(){
+  const row=document.getElementById('bg-colors');
+  BG_COLORS.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='clr-dot'+(i===0?' selected':'');
+    d.style.background=c;d.onclick=()=>{
+      document.querySelectorAll('#bg-colors .clr-dot').forEach(x=>x.classList.remove('selected'));
+      d.classList.add('selected');canvasState.bg=c;updateCanvas();
+    };row.appendChild(d);
+  });
+}
+function buildTxtColors(){
+  const row=document.getElementById('txt-colors');
+  TXT_COLORS.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='clr-dot'+(i===0?' selected':'');
+    d.style.background=c;d.onclick=()=>{
+      document.querySelectorAll('#txt-colors .clr-dot').forEach(x=>x.classList.remove('selected'));
+      d.classList.add('selected');canvasState.txt=c;updateCanvas();
+    };row.appendChild(d);
+  });
+}
+
+function updateCanvas(){
+  const inner=document.getElementById('canvas-inner');
+  const txt=document.getElementById('canvas-text');
+  const overlay=document.getElementById('canvas-overlay');
+  const ph=document.getElementById('video-ph');
+  inner.style.background=canvasState.bg;
+  txt.style.color=canvasState.txt;
+  txt.style.fontFamily=canvasState.font;
+  txt.style.fontSize=canvasState.fontSize+'px';
+  txt.textContent=document.getElementById('txt-title').value||'تصميمي';
+  const layouts={
+    center:{top:'auto',bottom:'auto',transform:'none',position:'relative'},
+    top:{position:'absolute',top:'12px',bottom:'auto',transform:'none'},
+    bottom:{position:'absolute',bottom:'12px',top:'auto',transform:'none'},
+    split:{position:'absolute',bottom:'12px',top:'auto',transform:'none'}
+  };
+  const l=layouts[canvasState.layout]||layouts.center;
+  Object.assign(txt.style,l);
+  ph.style.opacity=canvasState.opacity/100;
+  const fxMap={
+    none:'',dark:'rgba(0,0,0,0.4)',light:'rgba(255,255,255,0.2)',vignette:'radial-gradient(ellipse,transparent 40%,rgba(0,0,0,0.6))'
+  };
+  overlay.style.background=fxMap[canvasState.fx]||'';
+  const frame=document.getElementById('canvas-frame');
+  const ratioMap={'16:9':{w:'100%',maxW:'440px',h:'247px'},'9:16':{w:'140px',maxW:'140px',h:'249px'},'1:1':{w:'240px',maxW:'240px',h:'240px'},'4:5':{w:'200px',maxW:'200px',h:'250px'}};
+  const r=ratioMap[canvasState.ratio]||ratioMap['16:9'];
+  frame.style.width=r.w;frame.style.maxWidth=r.maxW;frame.style.height=r.h;
+}
+
+function setLayout(l,btn){
+  canvasState.layout=l;
+  document.querySelectorAll('#layout-btns .tool-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');updateCanvas();
+}
+function setFont(f,btn){
+  canvasState.font=f;
+  document.querySelectorAll('#font-btns .tool-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');updateCanvas();
+}
+function setFx(f,btn){
+  canvasState.fx=f;
+  document.querySelectorAll('#fx-btns .tool-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');updateCanvas();
+}
+function setFontSize(v){
+  canvasState.fontSize=parseInt(v);document.getElementById('fs-val').textContent=v+'px';updateCanvas();
+}
+function setOpacity(v){
+  canvasState.opacity=parseInt(v);document.getElementById('op-val').textContent=v+'%';updateCanvas();
+}
+function setRatio(r,btn){
+  canvasState.ratio=r;
+  document.querySelectorAll('.ratio-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');updateCanvas();
+}
+function addShape(s){
+  const shape=document.getElementById('canvas-shape');
+  const shapes={
+    circle:`<div style="width:50px;height:50px;border-radius:50%;border:3px solid ${canvasState.txt};position:absolute;top:10px;left:10px;opacity:0.7"></div>`,
+    rect:`<div style="width:60px;height:40px;border:3px solid ${canvasState.txt};position:absolute;top:10px;right:10px;opacity:0.7"></div>`,
+    line:`<div style="width:80px;height:3px;background:${canvasState.txt};position:absolute;bottom:20px;left:50%;transform:translateX(-50%);opacity:0.7"></div>`,
+    star:`<div style="position:absolute;top:8px;right:8px;font-size:24px;opacity:0.8">★</div>`
+  };
+  shape.innerHTML=(shape.innerHTML||'')+shapes[s];
+}
+function resetCanvas(){
+  canvasState={bg:'#1a1a2e',txt:'#ffffff',font:'Tajawal',layout:'center',fx:'none',fontSize:28,opacity:100,ratio:'16:9',shapes:[]};
+  document.getElementById('txt-title').value='تصميمي الجميل';
+  document.getElementById('canvas-shape').innerHTML='';
+  document.querySelectorAll('#bg-colors .clr-dot').forEach((d,i)=>d.classList.toggle('selected',i===0));
+  document.querySelectorAll('#txt-colors .clr-dot').forEach((d,i)=>d.classList.toggle('selected',i===0));
+  updateCanvas();
+}
+function openPublish(){document.getElementById('publish-modal').classList.add('open')}
+function closePublish(){document.getElementById('publish-modal').classList.remove('open')}
+function publishDesign(){
+  const name=document.getElementById('pub-name').value||'تصميم جديد';
+  const cat=document.getElementById('pub-cat').value;
+  const ratio=document.getElementById('pub-ratio').value;
+  const price=document.getElementById('pub-price').value;
+  const catMap={'أعراس':'wedding','أعمال':'business','سوشيال':'social','سفر':'travel','رياضة':'sports','طعام':'food','أخرى':'social'};
+  const catKey=catMap[cat]||'social';
+  communityDesigns.unshift({
+    id:Date.now(),title:name,cat:catKey,bg:canvasState.bg,emoji:EMOJIS[catKey]||'🎨',
+    badge:price==='free'?'free':'pro',creator:'أحمد المصمم',avColor:'#e94560',
+    uses:0,likes:0,ratio
+  });
+  myDesigns.unshift(communityDesigns[0]);
+  closePublish();
+  document.getElementById('pp-designs').textContent=myDesigns.length;
+  document.getElementById('stat-designs').textContent=(parseInt(document.getElementById('stat-designs').textContent.replace(',',''))+1).toLocaleString();
+  showToast('editor','🎉 تم نشر تصميمك بنجاح! يظهر الآن في مكتبة المجتمع');
+  renderMyDesigns();renderExplore();
+}
+
+/* === PROFILE === */
+function renderMyDesigns(){
+  const grid=document.getElementById('my-designs-grid');
+  grid.innerHTML='';
+  myDesigns.forEach(d=>{
+    const card=document.createElement('div');card.className='mini-card';
+    card.innerHTML=`
+      <div class="mini-thumb" style="background:${d.bg}">${d.emoji}</div>
+      <div class="mini-body">
+        <div class="mini-title">${d.title}</div>
+        <div class="mini-stats">▶ ${d.uses.toLocaleString()} · <span class="badge b-${d.badge}">${BNAME[d.badge]}</span></div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderNotifs(){
+  const list=document.getElementById('notif-list');
+  const notifs=[
+    {ic:'▶',bg:'#E1F5EE',color:'#1D9E75',text:'محمد الكريم استخدم تصميمك "إطار ذهبي"',time:'منذ 5 دقائق'},
+    {ic:'♥',bg:'#FBEAF0',color:'#D4537E',text:'سارة أضافت تصميمك إلى المفضلة',time:'منذ 23 دقيقة'},
+    {ic:'⭐',bg:'#FAEEDA',color:'#BA7517',text:'حصلت على 15 نقطة جديدة من الاستخدامات',time:'منذ ساعة'},
+    {ic:'👤',bg:'#EEEDFE',color:'#7F77DD',text:'خالد ديزاين بدأ يتابعك',time:'منذ 3 ساعات'},
+    {ic:'🏆',bg:'#E6F1FB',color:'#185FA5',text:'تصميمك في أعلى 10 الأكثر استخداماً هذا الأسبوع!',time:'أمس'}
+  ];
+  list.innerHTML='';
+  notifs.forEach(n=>{
+    const el=document.createElement('div');el.className='notif';
+    el.innerHTML=`<div class="notif-ic" style="background:${n.bg};color:${n.color}">${n.ic}</div>
+      <div class="notif-body"><div class="notif-text">${n.text}</div><div class="notif-time">${n.time}</div></div>`;
+    list.appendChild(el);
+  });
+}
+
+function goTab(t){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+t).classList.add('active');
+  document.getElementById('nt-'+t).classList.add('active');
+}
+
+function showToast(panel,msg){
+  const t=document.getElementById('toast-'+panel);
+  if(!t)return;
+  t.textContent='✓ '+msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+initDesigns();buildExploreCats();buildBgColors();buildTxtColors();renderExplore();renderMyDesigns();renderNotifs();updateCanvas();
+</script>
